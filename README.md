@@ -7,6 +7,13 @@ HTTP/LLM → IF urgente → resposta) exportado em JSON, mais um validador
 estrutural em Python para versionar e conferir o fluxo antes de importar.
 Stdlib only.
 
+## Em 30 segundos
+
+- **Problema:** fluxo low-code sem versionamento e sem validação quebra na importação.
+- **Decisão:** versionar o workflow n8n em JSON e validar nodes, conexões e trigger antes de importar.
+- **Prova:** valida o workflow de triagem (4 nodes) e 10 testes offline.
+- **Limitação:** não executa o workflow (requer instância n8n); nó HTTP aponta para URL de exemplo.
+
 ## Como rodar
 
 ```bash
