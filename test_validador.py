@@ -85,3 +85,42 @@ def test_carregar_json_invalido(tmp_path) -> None:
     arquivo.write_text("[1, 2]", encoding="utf-8")
     with pytest.raises(ValueError, match="objeto"):
         carregar_workflow(arquivo)
+
+
+def test_node_nao_objeto() -> None:
+    """Node que não é dicionário é apontado sem quebrar."""
+    wf = {"nodes": ["x", {"name": "Webhook", "type": "n8n-nodes-base.webhook"}], "connections": {}}
+    assert "node 0 não é objeto" in validar(wf)
+
+
+def test_node_sem_name() -> None:
+    """Node sem nome é apontado."""
+    wf = {"nodes": [{"type": "n8n-nodes-base.webhook"}], "connections": {}}
+    assert "node 0 sem name" in validar(wf)
+
+
+def test_connections_nao_objeto() -> None:
+    """connections fora do formato levanta erro."""
+    wf = {**WORKFLOW_OK, "connections": []}
+    assert "connections deve ser um objeto" in validar(wf)
+
+
+def test_connection_malformada_ignorada() -> None:
+    """Grupo/ligação malformados são ignorados sem exceção."""
+    wf = {
+        **WORKFLOW_OK,
+        "connections": {
+            "Webhook": {"main": [[{"node": "Responder"}]]},
+            "Responder": "nao-e-dict",
+        },
+    }
+    assert validar(wf) == []
+    wf2 = {**WORKFLOW_OK, "connections": {"Webhook": {"main": ["x"]}}}
+    assert validar(wf2) == []
+
+
+def test_main_valida_workflow_do_repo() -> None:
+    """main() roda sobre workflow.json e retorna 0."""
+    from validador import main
+
+    assert main() == 0
