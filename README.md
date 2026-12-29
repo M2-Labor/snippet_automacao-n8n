@@ -1,0 +1,52 @@
+# automacao-n8n
+
+[![CI](https://github.com/M2-Labor/snippet_automacao-n8n/actions/workflows/ci.yml/badge.svg)](https://github.com/M2-Labor/snippet_automacao-n8n/actions/workflows/ci.yml)
+
+Automação low-code com **n8n**: workflow de triagem por IA (Webhook →
+HTTP/LLM → IF urgente → resposta) exportado em JSON, mais um validador
+estrutural em Python para versionar e conferir o fluxo antes de importar.
+Stdlib only.
+
+## Como rodar
+
+```bash
+python run.py
+```
+
+Importar no n8n: **Workflows → Import from File** → `workflow.json`.
+
+Testes:
+
+```bash
+python -m pytest -q --cov=validador --cov-report=term
+```
+
+## O que prova
+
+- Fluxo n8n versionado em JSON (nodes, conexões, settings) — **low-code comversionamento**
+- Validador confere: nodes presentes, nomes únicos, trigger obrigatório, conexões apontando para nodes existentes
+- Detecta erros comuns de importação (node duplicado, conexão órfã, sem trigger)
+- 10 testes offline (sem instância n8n)
+
+## Output real
+
+```text
+$ python run.py
+resumo: {'nome': 'Triagem IA de chamados', 'total_nodes': 4, 'nodes': ['Webhook', 'Classificar com IA', 'Se urgente', 'Responder']}
+workflow valido: 0 erros
+```
+
+## Limitação
+
+Validação estrutural, não executa o workflow (requer instância n8n). O nó HTTP
+aponta para uma URL de exemplo. Próximo passo: subir n8n em Docker e testar
+o webhook ponta a ponta.
+
+## Estrutura
+
+```text
+workflow.json     # export n8n versionado
+validador.py      # valida nodes/conexões/trigger
+run.py            # roda o validador
+test_validador.py
+```
