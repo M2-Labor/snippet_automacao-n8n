@@ -1,6 +1,7 @@
 # automacao-n8n
 
 [![CI](https://github.com/M2-Labor/snippet_automacao-n8n/actions/workflows/ci.yml/badge.svg)](https://github.com/M2-Labor/snippet_automacao-n8n/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Tests](https://img.shields.io/badge/tests-15%20passed-brightgreen)
 
 Automação low-code com **n8n**: workflow de triagem por IA (Webhook →
 HTTP/LLM → IF urgente → resposta) exportado em JSON, mais um validador
